@@ -1,0 +1,132 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --hud-font: 'Barlow', Arial, sans-serif;
+  --hud-color: rgba(255, 255, 255, 1);
+  --value-scale: 0.62;
+  --value-offset-x: 4px;
+  --stat-bg: rgba(0, 0, 0, 0.42);
+  --hud-border: rgba(255, 255, 255, 0.22);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  font-family: var(--hud-font);
+  color: var(--hud-color);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+body.setup-mode {
+  overflow-y: auto;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 460px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stats:empty {
+  display: none;
+}
+
+.stats.single-without-map {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stat {
+  min-width: 0;
+  background: var(--stat-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 12px;
+  padding: 6px 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.value-box {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.value-box iframe {
+  display: block;
+  width: 150%;
+  height: 50px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(var(--value-offset-x)) scale(var(--value-scale));
+  transform-origin: center center;
+}
+
+.stat-label {
+  width: 100%;
+  color: var(--hud-color);
+  font-family: var(--hud-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* MAP */
+
+.map-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #111;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+
+  filter:
+    invert(0.88)
+    hue-rotate(180deg)
+    brightness(0.75)
+    saturate(0.65);
+
+  opacity: 0.72;
+}
