@@ -6,12 +6,12 @@
 
 ## English
 
-A single combined HTML overlay for IRL streams (cycling, hiking, walking, and outdoor broadcasts) that brings **Speed**, **Distance**, **Local Time (24h)**, and a **Live Map** together into one web source. Designed for streaming apps with limited overlay slots (such as **PRISM Live Studio**).
+A single combined HTML overlay for IRL streams (cycling, hiking, walking, and outdoor broadcasts) that brings **Speed**, **Distance**, **Elevation**, **Local Time (24h)**, and a **Live Map** together into one web source. Designed for streaming apps with limited overlay slots (such as **PRISM Live Studio**).
 
 ![IRL Live HUD Preview](./screenshot.png)
 
 ### Features
-- **All-in-one layout:** Speed, Distance, 24-hour Local Time (`HH:mm`), and a live map in one overlay.
+- **All-in-one layout:** Speed (`km/h`), Distance (`km`), Elevation (`m`), 24-hour Local Time (`HH:mm`), and a live map in one overlay.
 - **Transparent background:** Layers cleanly over your stream scene.
 - **100% Free Hosting:** Runs completely free on your own **GitHub Pages**.
 - **Simple URL parameter:** Pass your RTIRL **Pull Key** via `?key=`.
@@ -45,7 +45,7 @@ A single combined HTML overlay for IRL streams (cycling, hiking, walking, and ou
 3. Resize and position the overlay on your canvas.
 
 ### How to Use During a Stream
-1. **Before going live:** Open the **RealtimeIRL** app on your phone and turn **ON** broadcasting/tracking. Without active broadcasting in the app, speed, distance, and map data will not appear on the overlay.
+1. **Before going live:** Open the **RealtimeIRL** app on your phone and turn **ON** broadcasting/tracking. Without active broadcasting in the app, speed, distance, elevation, and map data will not appear on the overlay.
 2. **After finishing your stream:** Remember to turn **OFF** broadcasting in the **RealtimeIRL** app so GPS tracking does not drain your phone's battery in the background.
 
 > **Privacy Note:** Do not show your full URL containing your `Pull Key` on stream or share it publicly—anyone with the link can view your live location and stats while tracking is active.
@@ -54,12 +54,12 @@ A single combined HTML overlay for IRL streams (cycling, hiking, walking, and ou
 
 ## Русский
 
-Единый HTML-оверлей для IRL-стримов (велосипед, хайкинг, прогулки и любые выездные трансляции), который объединяет **скорость**, **дистанцию**, **местное время в 24-часовом формате** и **живую карту** в одном веб-источнике. Подойдёт для приложений стриминга с ограниченным числом слотов под оверлеи (например, **PRISM Live Studio**).
+Единый HTML-оверлей для IRL-стримов (велосипед, хайкинг, прогулки и любые выездные трансляции), который объединяет **скорость**, **дистанцию**, **высоту над уровнем моря**, **местное время в 24-часовом формате** и **живую карту** в одном веб-источнике. Подойдёт для приложений стриминга с ограниченным числом слотов под оверлеи (например, **PRISM Live Studio**).
 
 ![Превью IRL Live HUD](./screenshot.png)
 
 ### Возможности
-- **Всё в одном виджете:** скорость, дистанция, локальное время (`HH:mm`, 24 часа) и живая карта в одном оверлее.
+- **Всё в одном виджете:** скорость (`км/ч`), дистанция (`км`), высота над уровнем моря (`м`), локальное время (`HH:mm`, 24 часа) и живая карта в одном оверлее.
 - **Прозрачный фон:** аккуратно накладывается поверх изображения камеры или сцены.
 - **Полностью бесплатно:** хостинг на вашем **GitHub Pages** не требует оплаты.
 - **Подстановка ключа через URL:** ваш **Pull Key** передаётся параметром `?key=`.
@@ -92,7 +92,7 @@ A single combined HTML overlay for IRL streams (cycling, hiking, walking, and ou
 3. Выберите удобный размер и расположение оверлея на экране трансляции.
 
 ### Как пользоваться во время стрима
-1. **Перед началом стрима:** откройте приложение **RealtimeIRL** на телефоне и **включите передачу данных (трансляцию)**. Если не включить передачу в приложении, скорость, дистанция и карта на оверлее показываться не будут.
+1. **Перед началом стрима:** откройте приложение **RealtimeIRL** на телефоне и **включите передачу данных (трансляцию)**. Если не включить передачу в приложении, скорость, дистанция, высота и карта на оверлее показываться не будут.
 2. **После окончания стрима:** не забудьте **выключить передачу данных** в приложении **RealtimeIRL**, чтобы GPS и геолокация не разряжали батарею вашего телефона.
 
 > **Важно:** не показывайте в кадре или чате полную ссылку с вашим `Pull Key` — по ней можно увидеть текущие координаты и статистику во время активной передачи данных.
