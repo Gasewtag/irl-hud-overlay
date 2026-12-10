@@ -17,7 +17,7 @@
 :root {
   --hud-font: 'Barlow', Arial, sans-serif;
   --hud-color: rgba(255, 255, 255, 1);
-  --value-scale: 0.52;
+  --value-scale: 0.62;
   --value-offset-x: 4px;
   --stat-bg: rgba(0, 0, 0, 0.42);
 }
@@ -51,8 +51,12 @@ body {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 6px;
+}
+
+.stats:empty {
+  display: none;
 }
 
 .stat {
@@ -60,7 +64,7 @@ body {
   background: var(--stat-bg);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 12px;
-  padding: 6px 4px 7px;
+  padding: 6px 6px 7px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -71,7 +75,7 @@ body {
 
 .value-box {
   width: 100%;
-  height: 28px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,7 +85,7 @@ body {
 
 .value-box iframe {
   display: block;
-  width: 165%;
+  width: 150%;
   height: 50px;
   flex-shrink: 0;
   border: 0;
@@ -94,7 +98,7 @@ body {
   width: 100%;
   color: var(--hud-color);
   font-family: var(--hud-font);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
@@ -135,43 +139,10 @@ body {
 <body>
 
 <div class="dashboard" id="dashboard">
-
-  <div class="stats">
-
-    <div class="stat">
-      <div class="value-box">
-        <iframe id="speed" title="Speed"></iframe>
-      </div>
-      <div class="stat-label">SPEED</div>
-    </div>
-
-    <div class="stat">
-      <div class="value-box">
-        <iframe id="distance" title="Distance"></iframe>
-      </div>
-      <div class="stat-label">DISTANCE</div>
-    </div>
-
-    <div class="stat">
-      <div class="value-box">
-        <iframe id="elevation" title="Elevation"></iframe>
-      </div>
-      <div class="stat-label">ELEVATION</div>
-    </div>
-
-    <div class="stat">
-      <div class="value-box">
-        <iframe id="clock" title="Local time"></iframe>
-      </div>
-      <div class="stat-label">LOCAL TIME</div>
-    </div>
-
-  </div>
-
-  <div class="map-container">
+  <div class="stats" id="stats"></div>
+  <div class="map-container" id="map-container" style="display: none;">
     <iframe id="map" title="Live map"></iframe>
   </div>
-
 </div>
 
 <script>
@@ -179,6 +150,13 @@ body {
   const FONT_FAMILY = "Barlow";
   const FONT_STYLESHEET_URL = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&display=swap";
   const TIME_FORMAT = "T";
+  const DEFAULT_SHOW = ["speed", "distance", "elevation", "clock", "map"];
+
+  // Алиасы на случай, если в ссылке напишут привычное название
+  const ALIASES = {
+    time: "clock",
+    altitude: "elevation"
+  };
 
   function encodeBase64Utf8(str) {
     const bytes = new TextEncoder().encode(str);
@@ -234,13 +212,78 @@ body {
   const makeUrl = (path, extraQuery = "") =>
     base + path + "?key=" + encodeURIComponent(key) + commonQuery + extraQuery;
 
-  document.getElementById("speed").src = makeUrl("speed/kmh.html");
-  document.getElementById("distance").src = makeUrl("distance/km.html");
-  document.getElementById("elevation").src = makeUrl("altitude/meters.html");
-  document.getElementById("clock").src =
-    makeUrl("datetime/luxon.html", "&lang=en&format=" + encodeURIComponent(TIME_FORMAT));
-  document.getElementById("map").src =
-    base + "generic.html?key=" + encodeURIComponent(key) + "&zoom=15&lang=en&fullscreen=1";
+  const WIDGETS = {
+    speed: {
+      label: "SPEED",
+      title: "Speed",
+      src: makeUrl("speed/kmh.html")
+    },
+    distance: {
+      label: "DISTANCE",
+      title: "Distance",
+      src: makeUrl("distance/km.html")
+    },
+    elevation: {
+      label: "ELEVATION",
+      title: "Elevation",
+      src: makeUrl("altitude/meters.html")
+    },
+    clock: {
+      label: "LOCAL TIME",
+      title: "Local time",
+      src: makeUrl("datetime/luxon.html", "&lang=en&format=" + encodeURIComponent(TIME_FORMAT))
+    }
+  };
+
+  const rawShow = params.get("show");
+  let selected;
+
+  if (!rawShow) {
+    selected = DEFAULT_SHOW.slice();
+  } else {
+    selected = rawShow
+      .split(",")
+      .map((item) => item.trim().toLowerCase())
+      .map((item) => ALIASES[item] || item)
+      .filter((item, idx, arr) =>
+        (item === "map" || Object.prototype.hasOwnProperty.call(WIDGETS, item)) &&
+        arr.indexOf(item) === idx
+      );
+  }
+
+  const statsEl = document.getElementById("stats");
+  const mapContainerEl = document.getElementById("map-container");
+  const mapIframeEl = document.getElementById("map");
+
+  selected.forEach((name) => {
+    if (name === "map") {
+      mapIframeEl.src =
+        base + "generic.html?key=" + encodeURIComponent(key) + "&zoom=15&lang=en&fullscreen=1";
+      mapContainerEl.style.display = "";
+      return;
+    }
+
+    const cfg = WIDGETS[name];
+    const statCard = document.createElement("div");
+    statCard.className = "stat";
+
+    const valueBox = document.createElement("div");
+    valueBox.className = "value-box";
+
+    const iframe = document.createElement("iframe");
+    iframe.id = name;
+    iframe.title = cfg.title;
+    iframe.src = cfg.src;
+
+    const labelEl = document.createElement("div");
+    labelEl.className = "stat-label";
+    labelEl.textContent = cfg.label;
+
+    valueBox.appendChild(iframe);
+    statCard.appendChild(valueBox);
+    statCard.appendChild(labelEl);
+    statsEl.appendChild(statCard);
+  });
 })();
 </script>
 
