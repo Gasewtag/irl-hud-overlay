@@ -4,10 +4,10 @@
 
 A single customizable HTML overlay for IRL streams (cycling, hiking, walking, and outdoor broadcasts) that lets you display **all widgets at once** or **only selected widgets** (**Speed**, **Distance**, **Elevation**, **Local Time (24h)**, and **Live Map**) in one web source. Built for streaming apps with limited overlay slots (such as **PRISM Live Studio**).
 
-![Full HUD](./screenshots/full-hud.png)
+![Full HUD](../screenshots/full-hud.png)
 
 ## Features
-- **Flexible widget selection via URL:** Show the full HUD or pick specific blocks (`speed`, `distance`, `elevation`, `clock`, `map`) in any order using `?show=`.
+- **Flexible widget selection via URL:** Show the full HUD by default or pick specific blocks (`speed`, `distance`, `elevation`, `clock`, `map`) in any order using `?show=`.
 - **Smart single-widget sizing:** A single stat block stretches full width above the map when paired with `map`, and stays compact (matching half-width / two-column sizing) when shown without a map.
 - **Transparent background:** Layers cleanly over your camera or stream scene.
 - **100% Free Hosting:** Runs completely free on your own **GitHub Pages**.
@@ -33,9 +33,9 @@ A single customizable HTML overlay for IRL streams (cycling, hiking, walking, an
 5. Wait 1–2 minutes and refresh the page — GitHub Pages will display your free public link (`https://<your-github-username>.github.io/irl-hud-overlay/`).
 
 ### 4. Choose Widgets and Add to Your Streaming App (e.g., PRISM Live)
-Add `?key=YOUR_PULL_KEY` to your GitHub Pages URL. Optionally add `&show=...` to choose which blocks to display (comma-separated, in any order):
+Add `?key=YOUR_PULL_KEY` to your GitHub Pages URL. If you omit `show`, **all widgets (Speed, Distance, Elevation, Local Time, and Map)** are shown by default. You can optionally add `&show=...` to choose specific blocks (comma-separated, in any order):
 
-- **All widgets (default):**
+- **All widgets (default when `show` is omitted):**
   ```text
   https://<your-github-username>.github.io/irl-hud-overlay/?key=YOUR_PULL_KEY
   ```
@@ -43,12 +43,12 @@ Add `?key=YOUR_PULL_KEY` to your GitHub Pages URL. Optionally add `&show=...` to
   ```text
   https://<your-github-username>.github.io/irl-hud-overlay/?key=YOUR_PULL_KEY&show=speed,map
   ```
-  ![Speed and Map](./screenshots/speed-map.png)
+  ![Speed and Map](../screenshots/speed-map.png)
 - **Single stat without map (compact width):**
   ```text
   https://<your-github-username>.github.io/irl-hud-overlay/?key=YOUR_PULL_KEY&show=speed
   ```
-  ![Single Stat Without Map](./screenshots/speed-only.png)
+  ![Single Stat Without Map](../screenshots/speed-only.png)
 - **Speed + Elevation (two blocks, no map):**
   ```text
   https://<your-github-username>.github.io/irl-hud-overlay/?key=YOUR_PULL_KEY&show=speed,elevation
