@@ -17,7 +17,7 @@
 :root {
   --hud-font: 'Barlow', Arial, sans-serif;
   --hud-color: rgba(255, 255, 255, 1);
-  --value-scale: 0.62;
+  --value-scale: 0.52;
   --value-offset-x: 4px;
   --stat-bg: rgba(0, 0, 0, 0.42);
 }
@@ -51,8 +51,8 @@ body {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 
 .stat {
@@ -60,7 +60,7 @@ body {
   background: var(--stat-bg);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 12px;
-  padding: 7px 6px 8px;
+  padding: 6px 4px 7px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -71,18 +71,18 @@ body {
 
 .value-box {
   width: 100%;
-  height: 32px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .value-box iframe {
   display: block;
-  width: 140%;
-  height: 52px;
+  width: 165%;
+  height: 50px;
   flex-shrink: 0;
   border: 0;
   background: transparent;
@@ -94,12 +94,13 @@ body {
   width: 100%;
   color: var(--hud-color);
   font-family: var(--hud-font);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
   line-height: 1.1;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* MAP */
@@ -153,6 +154,13 @@ body {
 
     <div class="stat">
       <div class="value-box">
+        <iframe id="elevation" title="Elevation"></iframe>
+      </div>
+      <div class="stat-label">ELEVATION</div>
+    </div>
+
+    <div class="stat">
+      <div class="value-box">
         <iframe id="clock" title="Local time"></iframe>
       </div>
       <div class="stat-label">LOCAL TIME</div>
@@ -184,7 +192,38 @@ body {
   const DEFAULT_CSS_TEXT = [
     "color: rgba(255, 255, 255, 1)",
     "font-size: 30px",
-    `font-family: ${FONT_FAMILY}`, "font-weight: normal", "font-style: normal", "transform: rotate(0deg)", "background-color: rgba(255, 255, 255, 0)", "border-color: rgba(255, 255, 255, 1)", "border-width: 0px", "border-style: solid", "text-align: center", "border-radius: 0\% 0\% 0\% 0\%", "padding: 0px", "-webkit-text-stroke-width: 0px", "-webkit-text-stroke-color: rgba(255, 255, 255, 1)", "text-shadow: 0px 0px 0px rgba(255, 255, 255, 1)" ].join(";\n") + ";";  const cssB64 = encodeBase64Utf8(DEFAULT_CSS_TEXT); const fontB64 = encodeBase64Utf8(FONT_STYLESHEET_URL);  const params = new URLSearchParams(window.location.search); const key = params.get("key");  if (!key) { document.getElementById("dashboard").innerHTML = "Pull Key missing"; return; }  const fontLink = document.getElementById("rtirl-font-link"); if (fontLink) fontLink.href = FONT_STYLESHEET_URL;  const root = document.documentElement; root.style.setProperty("--hud-font", `"${FONT_FAMILY}", Arial, sans-serif`);
+    `font-family: ${FONT_FAMILY}`,
+    "font-weight: normal",
+    "font-style: normal",
+    "transform: rotate(0deg)",
+    "background-color: rgba(255, 255, 255, 0)",
+    "border-color: rgba(255, 255, 255, 1)",
+    "border-width: 0px",
+    "border-style: solid",
+    "text-align: center",
+    "border-radius: 0% 0% 0% 0%",
+    "padding: 0px",
+    "-webkit-text-stroke-width: 0px",
+    "-webkit-text-stroke-color: rgba(255, 255, 255, 1)",
+    "text-shadow: 0px 0px 0px rgba(255, 255, 255, 1)"
+  ].join(";\n") + ";";
+
+  const cssB64 = encodeBase64Utf8(DEFAULT_CSS_TEXT);
+  const fontB64 = encodeBase64Utf8(FONT_STYLESHEET_URL);
+
+  const params = new URLSearchParams(window.location.search);
+  const key = params.get("key");
+
+  if (!key) {
+    document.getElementById("dashboard").innerHTML = "Pull Key missing";
+    return;
+  }
+
+  const fontLink = document.getElementById("rtirl-font-link");
+  if (fontLink) fontLink.href = FONT_STYLESHEET_URL;
+
+  const root = document.documentElement;
+  root.style.setProperty("--hud-font", `"${FONT_FAMILY}", Arial, sans-serif`);
   root.style.setProperty("--hud-color", "rgba(255, 255, 255, 1)");
 
   const base = "https://overlays.rtirl.com/";
@@ -197,6 +236,7 @@ body {
 
   document.getElementById("speed").src = makeUrl("speed/kmh.html");
   document.getElementById("distance").src = makeUrl("distance/km.html");
+  document.getElementById("elevation").src = makeUrl("altitude/meters.html");
   document.getElementById("clock").src =
     makeUrl("datetime/luxon.html", "&lang=en&format=" + encodeURIComponent(TIME_FORMAT));
   document.getElementById("map").src =
