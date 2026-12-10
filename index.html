@@ -59,6 +59,10 @@ body {
   display: none;
 }
 
+.stats.single-without-map {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .stat {
   min-width: 0;
   background: var(--stat-bg);
@@ -152,7 +156,6 @@ body {
   const TIME_FORMAT = "T";
   const DEFAULT_SHOW = ["speed", "distance", "elevation", "clock", "map"];
 
-  // Алиасы на случай, если в ссылке напишут привычное название
   const ALIASES = {
     time: "clock",
     altitude: "elevation"
@@ -254,6 +257,13 @@ body {
   const statsEl = document.getElementById("stats");
   const mapContainerEl = document.getElementById("map-container");
   const mapIframeEl = document.getElementById("map");
+
+  const hasMap = selected.includes("map");
+  const statItems = selected.filter((name) => name !== "map");
+
+  if (statItems.length === 1 && !hasMap) {
+    statsEl.classList.add("single-without-map");
+  }
 
   selected.forEach((name) => {
     if (name === "map") {
